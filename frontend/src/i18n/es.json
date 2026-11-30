@@ -77,7 +77,13 @@
       "90d": "90 días"
     },
     "weekdays_short": {
-      "mon": "Lun", "tue": "Mar", "wed": "Mié", "thu": "Jue", "fri": "Vie", "sat": "Sáb", "sun": "Dom"
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
     },
     "presets": {
       "weekdays": "Lun–Vie",
@@ -173,8 +179,29 @@
     "header": "TAREAS",
     "empty": "Sin tareas para este día",
     "placeholder": "Añadir tarea rápida…",
-    "delete_title": "¿Eliminar tarea?",
-    "delete_msg": "¿Eliminar \"{{title}}\"?"
+    "delete_title": "¿Borrar tarea?",
+    "delete_msg": "¿Borrar \"{{title}}\"?",
+    "delete_series_title": "Esta tarea se repite",
+    "delete_series_msg": "\"{{title}}\" forma parte de una serie. ¿Qué quieres borrar?",
+    "delete_series_this": "Solo esta",
+    "delete_series_all": "Toda la serie",
+    "repeat": {
+      "title": "Duplicar / Repetir tarea",
+      "task_label": "TAREA",
+      "tab_pattern": "Patrón",
+      "tab_custom": "Fechas",
+      "pattern_label": "PATRÓN",
+      "pattern_daily": "Diario",
+      "pattern_weekly": "Semanal",
+      "pattern_monthly": "Mensual",
+      "count_label": "CUÁNTAS VECES",
+      "preview_pattern": "{{n}} tareas se crearán",
+      "preview_custom": "{{n}} fechas seleccionadas",
+      "reset_selection": "Reiniciar selección",
+      "create_btn": "Crear {{n}} tareas",
+      "err_title": "Escribe el título",
+      "err_no_dates": "Selecciona al menos una fecha"
+    }
   },
   "users": {
     "section_title": "Usuarios registrados",

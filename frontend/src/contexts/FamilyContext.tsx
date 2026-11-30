@@ -8,7 +8,7 @@ export type Member = { id: string; family_id: string; user_id: string | null; na
 export type ScheduleType = { id: string; family_id: string; code: string; name: string; description: string | null; color: string };
 export type MemberScheduleType = { id: string; member_id: string; schedule_type_id: string };
 export type ScheduleEntry = { id: string; family_id: string; member_id: string; schedule_type_id: string; entry_date: string; period: string; notes: string | null };
-export type Task = { id: string; family_id: string; entry_date: string; title: string; done: boolean; created_by: string | null; created_at: string };
+export type Task = { id: string; family_id: string; entry_date: string; title: string; done: boolean; series_id: string | null; created_by: string | null; created_at: string };
 
 type FamilyCtx = {
   loading: boolean;

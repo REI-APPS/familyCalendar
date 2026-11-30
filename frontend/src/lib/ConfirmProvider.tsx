@@ -9,6 +9,10 @@ type ConfirmOptions = {
   cancelLabel?: string;
   destructive?: boolean;
   onConfirm: () => void | Promise<void>;
+  /** Optional 3rd action (e.g. "Apagar toda a série"). */
+  extraLabel?: string;
+  extraDestructive?: boolean;
+  onExtra?: () => void | Promise<void>;
 };
 
 type ConfirmContextValue = (opts: ConfirmOptions) => void;
@@ -39,6 +43,19 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const onExtra = async () => {
+    if (!state || busy || !state.onExtra) return;
+    try {
+      setBusy(true);
+      await state.onExtra();
+    } finally {
+      setBusy(false);
+      setState(null);
+    }
+  };
+
+  const hasExtra = !!(state && state.extraLabel && state.onExtra);
+
   return (
     <ConfirmCtx.Provider value={ask}>
       {children}
@@ -47,18 +64,42 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
           <View style={styles.card}>
             <Text style={styles.title}>{state?.title}</Text>
             <Text style={styles.message}>{state?.message}</Text>
-            <View style={styles.actions}>
-              <TouchableOpacity onPress={onCancel} style={[styles.btn, styles.btnGhost]} disabled={busy}>
-                <Text style={styles.btnGhostText}>{state?.cancelLabel || 'Cancel'}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={onConfirm}
-                style={[styles.btn, state?.destructive ? styles.btnDanger : styles.btnPrimary]}
-                disabled={busy}
-              >
-                <Text style={styles.btnPrimaryText}>{busy ? '…' : (state?.confirmLabel || 'OK')}</Text>
-              </TouchableOpacity>
-            </View>
+            {hasExtra ? (
+              // 3-option layout (stacked): primary action on top, extra in middle,
+              // cancel at bottom. Keeps labels readable on narrow phones.
+              <View style={styles.stackedActions}>
+                <TouchableOpacity
+                  onPress={onConfirm}
+                  style={[styles.btn, state?.destructive ? styles.btnDanger : styles.btnPrimary]}
+                  disabled={busy}
+                >
+                  <Text style={styles.btnPrimaryText}>{busy ? '…' : (state?.confirmLabel || 'OK')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={onExtra}
+                  style={[styles.btn, state?.extraDestructive ? styles.btnDanger : styles.btnPrimary]}
+                  disabled={busy}
+                >
+                  <Text style={styles.btnPrimaryText}>{state?.extraLabel}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={onCancel} style={[styles.btn, styles.btnGhost]} disabled={busy}>
+                  <Text style={styles.btnGhostText}>{state?.cancelLabel || 'Cancel'}</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View style={styles.actions}>
+                <TouchableOpacity onPress={onCancel} style={[styles.btn, styles.btnGhost]} disabled={busy}>
+                  <Text style={styles.btnGhostText}>{state?.cancelLabel || 'Cancel'}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={onConfirm}
+                  style={[styles.btn, state?.destructive ? styles.btnDanger : styles.btnPrimary]}
+                  disabled={busy}
+                >
+                  <Text style={styles.btnPrimaryText}>{busy ? '…' : (state?.confirmLabel || 'OK')}</Text>
+                </TouchableOpacity>
+              </View>
+            )}
           </View>
         </View>
       </Modal>
@@ -92,6 +133,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 18, fontWeight: '800', color: colors.textPrimary, marginBottom: 6 },
   message: { fontSize: 14, color: colors.textPrimary, marginBottom: spacing.md, lineHeight: 20 },
   actions: { flexDirection: 'row', gap: 8 },
+  stackedActions: { flexDirection: 'column', gap: 8 },
   btn: { flex: 1, paddingVertical: 12, borderRadius: radius.pill, alignItems: 'center' },
   btnGhost: { backgroundColor: colors.surfaceSecondary, borderWidth: 1, borderColor: colors.border },
   btnGhostText: { color: colors.textPrimary, fontWeight: '700' },
