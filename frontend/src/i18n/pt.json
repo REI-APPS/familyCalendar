@@ -77,7 +77,13 @@
       "90d": "90 dias"
     },
     "weekdays_short": {
-      "mon": "Seg", "tue": "Ter", "wed": "Qua", "thu": "Qui", "fri": "Sex", "sat": "Sáb", "sun": "Dom"
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Qua",
+      "thu": "Qui",
+      "fri": "Sex",
+      "sat": "Sáb",
+      "sun": "Dom"
     },
     "presets": {
       "weekdays": "Seg–Sex",
@@ -174,7 +180,28 @@
     "empty": "Sem tarefas para este dia",
     "placeholder": "Adicionar tarefa rápida…",
     "delete_title": "Apagar tarefa?",
-    "delete_msg": "Apagar \"{{title}}\"?"
+    "delete_msg": "Apagar \"{{title}}\"?",
+    "delete_series_title": "Esta tarefa repete-se",
+    "delete_series_msg": "\"{{title}}\" faz parte de uma série. O que queres apagar?",
+    "delete_series_this": "Só esta",
+    "delete_series_all": "Toda a série",
+    "repeat": {
+      "title": "Duplicar / Repetir tarefa",
+      "task_label": "TAREFA",
+      "tab_pattern": "Padrão",
+      "tab_custom": "Datas",
+      "pattern_label": "PADRÃO",
+      "pattern_daily": "Diário",
+      "pattern_weekly": "Semanal",
+      "pattern_monthly": "Mensal",
+      "count_label": "QUANTAS VEZES",
+      "preview_pattern": "{{n}} tarefas serão criadas",
+      "preview_custom": "{{n}} datas selecionadas",
+      "reset_selection": "Reiniciar seleção",
+      "create_btn": "Criar {{n}} tarefas",
+      "err_title": "Escreve o título da tarefa",
+      "err_no_dates": "Seleciona pelo menos uma data"
+    }
   },
   "users": {
     "section_title": "Utilizadores registados",

@@ -77,7 +77,13 @@
       "90d": "90 days"
     },
     "weekdays_short": {
-      "mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu", "fri": "Fri", "sat": "Sat", "sun": "Sun"
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
     },
     "presets": {
       "weekdays": "Mon–Fri",
@@ -172,9 +178,30 @@
   "tasks": {
     "header": "TASKS",
     "empty": "No tasks for this day",
-    "placeholder": "Add a quick task…",
+    "placeholder": "Add quick task…",
     "delete_title": "Delete task?",
-    "delete_msg": "Delete \"{{title}}\"?"
+    "delete_msg": "Delete \"{{title}}\"?",
+    "delete_series_title": "This task repeats",
+    "delete_series_msg": "\"{{title}}\" belongs to a series. What do you want to delete?",
+    "delete_series_this": "Only this",
+    "delete_series_all": "Entire series",
+    "repeat": {
+      "title": "Duplicate / Repeat task",
+      "task_label": "TASK",
+      "tab_pattern": "Pattern",
+      "tab_custom": "Dates",
+      "pattern_label": "PATTERN",
+      "pattern_daily": "Daily",
+      "pattern_weekly": "Weekly",
+      "pattern_monthly": "Monthly",
+      "count_label": "HOW MANY TIMES",
+      "preview_pattern": "{{n}} tasks will be created",
+      "preview_custom": "{{n}} dates selected",
+      "reset_selection": "Reset selection",
+      "create_btn": "Create {{n}} tasks",
+      "err_title": "Type the task title",
+      "err_no_dates": "Select at least one date"
+    }
   },
   "users": {
     "section_title": "Registered users",
